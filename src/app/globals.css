@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tierra y Lujo Palette */
+  /* Tierra y Lujo Palette REVISED (User Request) */
+  /* Forest/Main Text -> Clay Brown */
+  --color-forest: #876145;
+  /* Gold -> Kept as accent, slightly desaturated to match clay */
+  --color-gold: #C9A66B;
+  /* Earth -> Clay Brown */
+  --color-earth: #876145;
+  /* Offwhite/Background -> Warm Sand/Stone */
+  --color-offwhite: #D4C5B0;
+  /* Charcoal -> Dark Coffee */
+  --color-charcoal: #3E2B1F;
+
+  /* Shadcn Mappings */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+
+  --animate-slow-pan: slow-pan 20s linear infinite alternate;
+
+  @keyframes slow-pan {
+    0% {
+      transform: scale(1.0);
+    }
+
+    100% {
+      transform: scale(1.1);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* User Requested Palette - FIXED WITH HEX */
+    /* Sand/Stone Bg: #D4C5B0 */
+    --background: #D4C5B0;
+    /* Brown/Clay Text: #876145 */
+    --foreground: #876145;
+
+    /* Match card to background */
+    --card: #D4C5B0;
+    --card-foreground: #876145;
+
+    --popover: #D4C5B0;
+    --popover-foreground: #876145;
+
+    --primary: #876145;
+    --primary-foreground: #F3F4F1;
+    /* Soft white/beige for contrast */
+
+    --secondary: #466552;
+    /* Adjusted to Forest Green or keep Gold? User didn't specify secondary. Defaulting to Gold-like or neutral */
+    --secondary: #C9A66B;
+    /* Gold HEX */
+    --secondary-foreground: #3E2B1F;
+
+    --muted: #C5B6A0;
+    /* Slightly darker sand */
+    --muted-foreground: #5C4130;
+
+    --accent: #876145;
+    --accent-foreground: #D4C5B0;
+
+    --destructive: #EF4444;
+    --destructive-foreground: #FAFAFA;
+
+    --border: #876145;
+    --input: #876145;
+    --ring: #876145;
+
+    --radius: 0.5rem;
+
+    /* Custom utility vars mapped to HSL */
+    --color-forest: #876145;
+    /* Remapping legacy 'forest' var to new brown to catch usages */
+    --color-gold: #C9A66B;
+    /* HSL 46 65% 52% approx */
+    --color-earth: #876145;
+    /* Earth is now the main brown */
+    --color-offwhite: #D4C5B0;
+    /* Offwhite is now the Sand background */
+    --color-charcoal: #3E2B1F;
+    /* Darker version of brown */
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    /* Charcoal */
+    --foreground: 60 14% 98%;
+    /* Dark mode implementation */
+    --primary: 46 65% 52%;
+    /* Gold primary in dark */
+    --primary-foreground: 166 40% 17%;
+  }
+
+  .theme-v2 {
+    --background: 240 5% 96%;
+    /* Lab Silver */
+    --foreground: 200 100% 5%;
+    /* Deep Blue */
+    --primary: 210 100% 52%;
+    /* Genetic Blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 50% 60%;
+    /* Data Purple */
+    --muted: 210 20% 90%;
+    --card: 0 0% 100%;
+
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  .theme-v3 {
+    --background: 0 0% 4%;
+    /* Midnight Black */
+    --foreground: 46 72% 52%;
+    /* Liquid Gold */
+    --primary: 46 72% 52%;
+    /* Liquid Gold */
+    --primary-foreground: 0 0% 0%;
+    ;
+    --secondary: 0 0% 9%;
+    /* Charcoal */
+    --muted: 0 0% 40%;
+    --card: 0 0% 7%;
+
+    font-family: var(--font-playfair), serif;
+
+    font-family: var(--font-playfair), serif;
+  }
+
+  .theme-v5 {
+    --background: 0 0% 100%;
+    /* Clean White */
+    --foreground: 0 0% 10%;
+    /* Nearly Black */
+    --primary: 135 33% 23%;
+    /* Agri Green #2D4F28 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 71% 62%;
+    /* Harvest Gold #E4B658 */
+    --muted: 82 20% 95%;
+    /* Soft Beige */
+    --card: 0 0% 100%;
+
+    font-family: var(--font-inter), sans-serif;
+    /* Modern Sans */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link as ScrollLink } from "react-scroll"; // Optional, but anchor tags work too. Let's use standard anchor tags with smooth scroll for simplicity first, or standard simple logic.
 
-// Actually standard anchors with css scroll-smooth work well in Next.js app router if it's just hash links.
+// Standard anchors with css scroll-smooth work well in Next.js app router for hash links.
 // Let's make a sticky nav.
 
 export function ExperienceNav() {
